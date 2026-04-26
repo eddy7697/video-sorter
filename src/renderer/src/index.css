@@ -1,0 +1,86 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    overflow: hidden;
+  }
+
+  body {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    user-select: none;
+  }
+
+  ::selection {
+    background: rgba(124, 92, 255, 0.4);
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 999px;
+    border: 2px solid transparent;
+    background-clip: padding-box;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.16);
+    background-clip: padding-box;
+    border: 2px solid transparent;
+  }
+}
+
+@layer components {
+  .glass {
+    background: rgba(19, 19, 26, 0.72);
+    backdrop-filter: blur(24px) saturate(140%);
+    -webkit-backdrop-filter: blur(24px) saturate(140%);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-3.5 py-2 text-sm font-medium transition-all duration-150 active:scale-[0.97] disabled:opacity-40 disabled:pointer-events-none;
+  }
+
+  .btn-primary {
+    @apply btn bg-accent text-white shadow-[0_4px_20px_-4px_rgba(124,92,255,0.6)] hover:bg-accent-hover hover:shadow-[0_8px_30px_-4px_rgba(124,92,255,0.7)];
+  }
+
+  .btn-secondary {
+    @apply btn bg-white/5 text-white/90 hover:bg-white/10 border border-border-default;
+  }
+
+  .btn-ghost {
+    @apply btn text-white/70 hover:text-white hover:bg-white/5;
+  }
+
+  .card-shadow {
+    box-shadow:
+      0 1px 0 0 rgba(255, 255, 255, 0.04) inset,
+      0 8px 24px -8px rgba(0, 0, 0, 0.5);
+  }
+
+  .drag-shadow {
+    box-shadow:
+      0 0 0 1px rgba(124, 92, 255, 0.5),
+      0 20px 60px -10px rgba(124, 92, 255, 0.5),
+      0 8px 32px -4px rgba(0, 0, 0, 0.6);
+  }
+}
+
+/* Hide native draggable image ghost */
+[data-no-drag-image] img,
+[data-no-drag-image] video {
+  -webkit-user-drag: none;
+}

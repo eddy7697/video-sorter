@@ -1,0 +1,39 @@
+appId: com.vince.videosorter
+productName: Video Sorter
+copyright: © 2026 Vince
+
+directories:
+  output: dist
+  buildResources: build
+
+files:
+  - out/**
+  - package.json
+  - "!**/{.eslintrc,.prettierrc,.editorconfig,tsconfig*.json,*.md,*.log}"
+  - "!**/{test,tests,__tests__,docs,example,examples}/**"
+
+asarUnpack:
+  - "node_modules/ffmpeg-static/**"
+
+win:
+  target:
+    - target: nsis
+      arch: x64
+    - target: portable
+      arch: x64
+  artifactName: ${productName}-${version}-${arch}.${ext}
+
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: Video Sorter
+  uninstallDisplayName: Video Sorter
+  deleteAppDataOnUninstall: false
+
+portable:
+  artifactName: ${productName}-${version}-portable.${ext}
+
+publish: null
